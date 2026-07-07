@@ -1,0 +1,71 @@
+# ── Paths ──────────────────────────────────────────────────────
+paths:
+  jsonl_file: "./data/test.jsonl"
+  image_dir: "../images"
+  output_dir: "./output"
+  results_dir: "./output/results"
+  annotated_images_dir: "./output/annotated_images"
+  log_dir: "./logs"
+
+# ── Model Configuration ────────────────────────────────────────
+model:
+  provider: "qwen"
+  model_name: "qwen-vl-plus"
+  api_key: "${QWEN_API_KEY}"
+  endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  max_tokens: 500
+  temperature: 0.1
+  timeout: 60
+  max_retries: 3
+  retry_delay: 2
+
+  # Fallback model: invoked when primary model returns "unknown" attributes
+  # Set enabled: false to disable the advanced fallback entirely
+  advanced:
+    enabled: true
+    provider: "qwen"
+    model_name: "qwen3-vl-plus"
+    api_key: "${QWEN_API_KEY}"
+    endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    max_tokens: 500
+    temperature: 0.1
+    timeout: 90
+    max_retries: 2
+    retry_delay: 2
+
+# ── Pipeline Behavior ──────────────────────────────────────────
+pipeline:
+  enabled_steps:
+    - subject_position
+    - subject_description
+    - object_descriptions
+    - spatial_relations
+    - final_sentence
+
+  spatial:
+    iou_threshold: 0.1
+    boundary_tolerance: 5.0
+    proximity_ratio: 0.3
+
+  display:
+    subject_bbox_color: "#FF0000"
+    object_bbox_color: "#0000FF"
+    bbox_line_width: 3
+
+  rate_limit:
+    requests_per_minute: 30
+    delay_between_entries: 1.0
+
+  step_tracking:
+    enabled: true
+    state_file: "test_step_states.jsonl"
+
+  cleanup_annotated_images: true
+
+# ── Logging ─────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file_enabled: true
+  console_enabled: true

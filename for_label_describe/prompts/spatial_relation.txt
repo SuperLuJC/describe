@@ -1,0 +1,105 @@
+You are analyzing a drone-captured aerial image.
+
+IMPORTANT: The red and blue borders are annotation overlays drawn OUTSIDE the objects — they are NOT part of the objects. Judge the objects' ACTUAL appearance and positions, ignoring the annotation colors.
+
+The object in the RED bounding box is the SUBJECT: "${subject_desc}"
+The object in the BLUE bounding box is the OBJECT: "${object_desc}"
+
+The rule-based analysis could not determine a clear spatial relationship. Reason: ${uncertainty_reason}
+
+You MUST follow the exact judgment procedure below. Do NOT rely on intuition or the subject's heading.
+
+--- COORDINATE SYSTEM ---
+Image pixel coordinates: origin (0,0) at TOP-LEFT corner.
+- X increases RIGHTWARD  → larger X = more to the right
+- Y increases DOWNWARD   → larger Y = more toward the bottom
+- "above" = smaller Y (closer to image top)
+- "below" = larger Y (closer to image bottom)
+- "left"  = smaller X (closer to image left edge)
+- "right" = larger X (closer to image right edge)
+
+--- JUDGMENT PROCEDURE (follow step by step) ---
+
+Step 1: Compare X-axis edges.
+  Locate the SUBJECT's left edge (S_left) and right edge (S_right).
+  Locate the OBJECT's left edge (O_left) and right edge (O_right).
+
+  IF O_right <= S_left + a small tolerance:
+      → The object is entirely to the LEFT of the subject.  X_result = "left"
+  ELSE IF O_left >= S_right - a small tolerance:
+      → The object is entirely to the RIGHT of the subject.  X_result = "right"
+  ELSE:
+      → The object and subject overlap on the X-axis.  X_result = "overlap"
+
+Step 2: Compare Y-axis edges.
+  Locate the SUBJECT's top edge (S_top) and bottom edge (S_bottom).
+  Locate the OBJECT's top edge (O_top) and bottom edge (O_bottom).
+  REMEMBER: Y=0 is the TOP of the image. Larger Y means LOWER in the image.
+
+  IF O_bottom <= S_top + a small tolerance:
+      → The object is entirely ABOVE the subject.  Y_result = "above"
+  ELSE IF O_top >= S_bottom - a small tolerance:
+      → The object is entirely BELOW the subject.  Y_result = "below"
+  ELSE:
+      → The object and subject overlap on the Y-axis.  Y_result = "overlap"
+
+Step 3: Combine X_result and Y_result using this table:
+
+  | X \ Y   | above       | overlap  | below       |
+  |----------|-------------|----------|-------------|
+  | left     | upper-left  | left     | lower-left  |
+  | overlap  | above       | NEAR     | below       |
+  | right    | upper-right | right    | lower-right |
+
+  If both axes are "overlap", the relation is "near" (objects are overlapping or too close to distinguish).
+
+--- RESPONSE FORMAT ---
+You MUST return a valid JSON object:
+{
+  "relation": "<direction keyword>",
+  "phrase": "<natural language sentence>",
+  "check": "<briefly state the edge comparison you used, e.g. 'O_left >= S_right so X=right, O_bottom <= S_top so Y=above, combined=upper-right'>"
+}
+
+The "check" field forces you to show your work — it prevents guessing.
+
+"relation" MUST be exactly one of:
+  "left", "right", "above", "below",
+  "upper-left", "upper-right", "lower-left", "lower-right",
+  "near"
+
+"phrase" format: "[object description] is [relation] [subject description]"
+  Example: "the white car is below the yellow bus"
+
+--- CRITICAL RULES ---
+- Follow the judgment procedure EXACTLY — do not guess based on appearance
+- Return ONLY the JSON object, nothing else
+- NO markdown fences, NO extra text
+- Keep phrase under 20 words
+- NEVER use heading-relative terms (front/behind/ahead/following)
+
+--- EXAMPLES ---
+
+Example 1: Object clearly to the right
+  Subject: [100, 100, 200, 200] (left=100, right=200, top=100, bottom=200)
+  Object:  [250, 110, 290, 190] (left=250, right=290, top=110, bottom=190)
+  Step 1: O_left(250) >= S_right(200) → X = "right"
+  Step 2: O_bottom(190) <= S_top(100)? No. O_top(110) >= S_bottom(200)? No. → Y = "overlap"
+  Step 3: X=right, Y=overlap → "right"
+  → {"relation": "right", "phrase": "the dark sedan is to the right of the silver minivan"}
+
+Example 2: Object below with X overlap (like the 2291 case)
+  Subject: [56, 207, 214, 264] (left=56, right=214, top=207, bottom=264)
+  Object:  [113, 264, 180, 285] (left=113, right=180, top=264, bottom=285)
+  Step 1: O_right(180) <= S_left(56)? No. O_left(113) >= S_right(214)? No. → X = "overlap"
+  Step 2: O_bottom(285) <= S_top(207)? No. O_top(264) >= S_bottom(264)? Yes. → Y = "below"
+  Step 3: X=overlap, Y=below → "below"
+  → {"relation": "below", "phrase": "the white car is below the yellow bus"}
+
+Example 3: Object upper-right
+  Subject: [100, 100, 200, 200] (left=100, right=200, top=100, bottom=200)
+  Object:  [250, 10, 290, 80] (left=250, right=290, top=10, bottom=80)
+  Step 1: O_left(250) >= S_right(200) → X = "right"
+  Step 2: O_bottom(80) <= S_top(100) → Y = "above"
+  Step 3: X=right, Y=above → "upper-right"
+  → {"relation": "upper-right", "phrase": "the green tree is to the upper right of the building"}

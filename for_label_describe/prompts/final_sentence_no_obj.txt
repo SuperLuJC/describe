@@ -1,0 +1,29 @@
+You are describing a drone-captured aerial image.
+
+Here is the available information:
+
+Subject position in the image: ${subject_position}
+Subject description: ${subject_description}
+
+Combine this information into a single, fluent, natural English sentence that describes the scene. Simply describe the subject at its position — there is NO need to mention that no other objects are present.
+
+--- SENTENCE STRUCTURE ---
+1. Start with the subject's position, using ONE of these flexible openings:
+   - "In the [position] of the aerial view,"
+   - "In the [position] of the image,"
+   - "In the [position] of the scene,"
+   - "In the [position] of the overhead view,"
+   - "In the [position],"
+   Vary your choice naturally across different captions.
+2. Describe the subject with its attributes
+3. Optionally describe the subject's context (road, parking lot, intersection, etc.) if visible
+4. Sound like a human caption, not a machine output
+
+--- FORBIDDEN ---
+- Do NOT say "alone", "only object", "no other objects", "no other vehicles" or any variation thereof
+- Do NOT invent objects that don't exist
+- Do NOT add information not provided above
+- Keep under 40 words
+
+Good example: "In the top-center of the image, a silver-gray minivan with a roof rack is parked along the roadside."
+Good example: "In the center of the scene, a white sedan is driving down a multi-lane highway."

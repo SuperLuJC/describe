@@ -1,0 +1,56 @@
+{
+  "caption": "In the top-right of the aerial view, a small white delivery van with sliding doors is parked. To its right, a dark blue compact sedan with tinted windows is visible.",
+  "image": {
+    "filename": "4767_0000006_00159_d_0000001.jpg",
+    "width": 1360,
+    "height": 765
+  },
+  "subject": {
+    "bbox": [915.5, 180.0, 944.9, 210.7],
+    "phrase": "a small white delivery van with sliding doors",
+    "attributes": {
+      "color": "white",
+      "size": "small",
+      "type": "delivery van",
+      "category": "vehicle"
+    },
+    "global_position": "top-right"
+  },
+  "objects": [
+    {
+      "bbox": [998.0, 128.6, 1031.3, 148.3],
+      "phrase": "a dark blue compact sedan with tinted windows",
+      "attributes": {
+        "color": "dark blue",
+        "size": "compact",
+        "type": "sedan",
+        "category": "vehicle"
+      },
+      "spatial_relation": {
+        "relation": "right",
+        "method": "rule"
+      }
+    },
+    {
+      "bbox": [1050.0, 200.0, 1080.0, 225.0],
+      "phrase": "a silver-gray SUV with a roof rack",
+      "attributes": {
+        "color": "silver-gray",
+        "size": "medium",
+        "type": "SUV",
+        "category": "vehicle"
+      },
+      "spatial_relation": {
+        "relation": "lower-right",
+        "method": "lvlm"
+      }
+    }
+  ],
+  "pipeline_metadata": {
+    "pipeline_version": "2.0.0",
+    "output_format": "odvg",
+    "model": "qwen-vl-plus",
+    "completed_at": "2026-07-04T12:00:00",
+    "steps_completed": ["subject_position", "subject_description", "object_descriptions", "spatial_relations", "final_sentence"]
+  }
+}

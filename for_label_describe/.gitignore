@@ -1,0 +1,27 @@
+# Data files (keep test.jsonl as example)
+data/train*.jsonl
+visualize/files/*.jsonl
+
+# Output results
+output/results/**/*.jsonl
+output/annotated_images/
+output/*/annotated_images/
+
+# Visualization outputs
+visualize/outputs/
+
+# Logs
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Config files with API keys
+/config.yml
+/config_v*.yml

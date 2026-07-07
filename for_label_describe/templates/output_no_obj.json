@@ -1,0 +1,27 @@
+{
+  "caption": "In the top-right of the aerial view, a small white delivery van with sliding doors is parked.",
+  "image": {
+    "filename": "4767_0000006_00159_d_0000001.jpg",
+    "width": 1360,
+    "height": 765
+  },
+  "subject": {
+    "bbox": [915.5, 180.0, 944.9, 210.7],
+    "phrase": "a small white delivery van with sliding doors",
+    "attributes": {
+      "color": "white",
+      "size": "small",
+      "type": "delivery van",
+      "category": "vehicle"
+    },
+    "global_position": "top-right"
+  },
+  "objects": [],
+  "pipeline_metadata": {
+    "pipeline_version": "2.0.0",
+    "output_format": "odvg",
+    "model": "qwen-vl-plus",
+    "completed_at": "2026-07-04T12:00:00",
+    "steps_completed": ["subject_position", "subject_description", "object_descriptions", "spatial_relations", "final_sentence"]
+  }
+}

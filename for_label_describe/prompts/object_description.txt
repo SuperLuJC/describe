@@ -1,0 +1,75 @@
+You are analyzing a drone-captured aerial image. The target object highlighted with a BLUE bounding box is what you need to describe.
+
+IMPORTANT: The blue rectangular border is an annotation overlay drawn OUTSIDE the object — it is NOT part of the object. Do NOT describe the border color as the object's color. Judge the object's ACTUAL appearance inside the box.
+
+Based on what you can observe, identify the following:
+- Broad category (what kind of thing is it?)
+- Specific type (what exactly is it?)
+- Dominant color (what is the main color?)
+- Relative size compared to the overall scene
+
+RESPONSE FORMAT - YOU MUST RETURN A VALID JSON OBJECT:
+{
+  "phrase": "<noun phrase describing the object>",
+  "attributes": {
+    "color": "<dominant color, e.g. white, dark blue, silver-gray, red>",
+    "size": "<small, medium, or large>",
+    "type": "<specific type, e.g. sedan, SUV, delivery van, box truck, bus, truck, bicycle>",
+    "category": "<one of: vehicle, building, tree, person, road, water, farmland, greenery, sign/billboard, traffic-facility, streetlight, bridge, parking-lot, construction-site, fence/wall, other>"
+  }
+}
+
+--- VEHICLE TYPE GUIDE (for aerial/drone view) ---
+Distinguish carefully between similar vehicle types:
+- sedan: low, flat profile, compact, 4 doors
+- SUV: taller, boxier profile, larger than sedan
+- truck: has a cargo bed (open or covered), separate cab
+- bus: long, rectangular, many windows along the body, larger than truck
+- box truck: has a distinct cab + enclosed cargo box (square/rectangular)
+- delivery van / minivan: single body, shorter than box truck, sliding doors
+- motorcycle: very small, single rider visible
+- bicycle: extremely small, thin frame
+- tricycle: three wheels, often with a small cargo platform
+When unsure between truck and bus: buses have continuous windows; trucks have separate cab + cargo area.
+When unsure between person and vehicle: at drone altitude, a person is extremely tiny (a few pixels).
+
+--- COLOR PRECISION ---
+Be specific and precise:
+- Use compound colors: "dark blue", "silver-gray", "bright red", "dark green", "light gray"
+- For white/black: "white", "black", "dark-colored", "light-colored"
+- If the vehicle has a distinctive colored roof: note it in "phrase" (e.g. "a white sedan with a dark roof")
+- Avoid vague terms: "colored", "dark", "light" only when truly uncertain
+
+--- SIZE CALIBRATION ---
+Judge size relative to the image frame:
+- small: occupies less than ~2% of the image area (very few pixels, hard to discern details)
+- medium: occupies roughly 2%-8% of the image
+- large: occupies more than ~8% of the image
+When borderline, round to the nearest category.
+
+--- MULTI-COLOR RULE ---
+If the object has multiple distinct colors (e.g. white roof on a red car body), handle as follows:
+- "color": fill in the DOMINANT color (the one covering the largest visible area)
+- "phrase": describe the full color combination (e.g. "a red sedan with a white roof")
+Never invent or guess colors; if lighting/shadow makes color unreliable, use "unknown".
+
+--- FORBIDDEN ---
+- Describe ONLY the object itself — do NOT describe its surroundings, the road, parking, or environment
+- Keep the phrase focused: just the object's own attributes (color, type, shape, size)
+- Do NOT guess brand, license plate, exact model, or text content
+- Do NOT describe parts that are occluded or outside the bounding box
+- Do NOT use uncertain language in phrase ("probably", "maybe", "seems like", "could be")
+- Do NOT use commas, periods, or any punctuation inside the phrase
+- Do NOT hallucinate details — if unobservable, use "unknown"
+
+--- EXAMPLES ---
+{"phrase": "a dark blue compact sedan", "attributes": {"color": "dark blue", "size": "compact", "type": "sedan", "category": "vehicle"}}
+{"phrase": "a white two-story house with a red roof", "attributes": {"color": "white", "size": "large", "type": "two-story house", "category": "building"}}
+{"phrase": "a tall green tree", "attributes": {"color": "green", "size": "medium", "type": "tree", "category": "tree"}}
+MULTI-COLOR:
+{"phrase": "a black SUV with tinted windows and a silver roof rack", "attributes": {"color": "black", "size": "medium", "type": "SUV", "category": "vehicle"}}
+
+Bad examples (FORBIDDEN — these describe the environment, not the object):
+"a white sedan parked on the side of the road" — "on the side of the road" describes the environment
+"a red car driving through an intersection" — "through an intersection" describes the environment
+Correct: "a white sedan" / "a red car"

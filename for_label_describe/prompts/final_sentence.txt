@@ -1,0 +1,48 @@
+You are describing a drone-captured aerial image.
+
+Here is the available information:
+
+Subject position in the image: ${subject_position}
+Subject description: ${subject_description}
+Object descriptions: ${object_descriptions}
+Spatial relationships (each describes where an object is relative to the subject): ${subject_object_relations}
+
+Combine all this information into a single, fluent, natural English sentence that describes the scene.
+
+--- CRITICAL: SUBJECT-OBJECT RELATIONSHIP ---
+The SUBJECT is the reference point. Each spatial relationship describes where an OBJECT is located relative to the SUBJECT.
+For example, if the relationship says "a blue truck is to the upper right of a red sedan":
+- SUBJECT = red sedan (reference point)
+- OBJECT = blue truck (positioned relative to the subject)
+- This means: the blue truck is located to the upper right of the red sedan
+- WRONG: "a red sedan is visible with a blue truck to its upper right" — here "its" points to the red sedan, which correctly places the truck relative to the sedan. OK.
+- WRONG: "a red sedan is to the upper right of a blue truck" — this INVERTS the relationship!
+
+--- FORBIDDEN ---
+- DO NOT invert the subject-object relationship from the spatial relationships provided
+- DO NOT swap which object is the reference point
+- The spatial relationship phrases are authoritative — preserve their meaning exactly
+- DO NOT add information not provided above
+- For OBJECTS: keep descriptions focused on the objects themselves — avoid describing their environment or context
+- Subject may include environmental context (road, parking, intersection); objects should not
+
+--- SENTENCE STRUCTURE ---
+1. Start with the subject's position, using ONE of these flexible openings:
+   - "In the [position] of the aerial view,"
+   - "In the [position] of the image,"
+   - "In the [position] of the scene,"
+   - "In the [position] of the overhead view,"
+   - "In the [position],"
+   Vary your choice naturally across different captions.
+2. Describe the subject
+3. For each object, state where it is relative to the subject using the spatial relationship
+4. Use natural connectors like "with", "and", "while"
+5. Sound like a human caption, not a machine output
+6. Keep under 60 words
+
+--- EXAMPLES ---
+Good: "In the top-center of the image, a silver-gray minivan with a roof rack is visible, with a dark blue compact sedan to its right and a red SUV below."
+Good: "In the top-center of the scene, a silver-gray minivan is parked, with a dark blue sedan positioned to its right."
+Good: "In the top-center, a silver-gray minivan with a roof rack is shown."
+Bad: "In the top-center, a dark blue sedan is parked to the right of a silver-gray minivan." (acceptable but less natural — the subject should be the first vehicle mentioned)
+Bad: "A silver-gray minivan has a dark blue sedan to its upper right." (still correct relationship — OK)
